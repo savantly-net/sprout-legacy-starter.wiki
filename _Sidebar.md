@@ -1,1 +1,1 @@
-[Sample Application](https://github.com/savantly-net/sprout-spring-boot-sample)
+[Example Application](https://github.com/savantly-net/sprout-spring-boot-sample)
