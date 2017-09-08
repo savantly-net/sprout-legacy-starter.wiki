@@ -86,7 +86,7 @@ Refresh your browser, and you should now see your new module being rendered as t
 
 # Adding Menu Items  
 Sprout Core JS provides a 'Menus' service to add/remove menu items.  
-Modify the "src/main/resources/static/modules/home/config/home.config.js" file like the following -  
+Modify the "src/main/resources/static/modules/home/config/home.config.js" file like the following, to see how easy it is to add custom menus from your modules -  
 
 ```
 angular.module('home').run(['Menus', function(Menus){
