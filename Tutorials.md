@@ -81,4 +81,58 @@ Let's finally add the folder and file "src/main/resources/static/modules/home/vi
 
 
 Refresh your browser, and you should now see your new module being rendered as the default view!  
-![Success](https://github.com/savantly-net/sprout-spring-boot-starter/blob/master/src/test/resources/images/example.png?raw=true)
+![Success](https://github.com/savantly-net/sprout-spring-boot-starter/blob/master/src/test/resources/images/example.png?raw=true)  
+
+
+# Adding Menu Items  
+Sprout Core JS provides a 'Menus' service to add/remove menu items.  
+Modify the "src/main/resources/static/modules/home/config/home.config.js" file like the following -  
+
+```
+angular.module('home').run(['Menus', function(Menus){
+	
+	// Adding items to the main menu 
+	Menus.addMenuItem({
+		menuItemId: 'mainMenuItem',
+		title: 'Main Menu Item', 
+		location: '/'
+	});
+	Menus.addMenuItem({
+		menuItemId: 'LogMenuItem',
+		title: 'Log event', 
+		menuItemType: 'callback',
+		callback: function($event){
+			console.log($event);
+		}
+	});
+	
+	
+	// Adding items to a new Menu
+	Menus.addMenu({menuId: 'anotherMenu', title: 'Another Menu', roles: ['ADMIN']});
+	
+	Menus.addMenuItem({
+		menuId: 'anotherMenu',
+		 menuItemId: 'exportFileMenuItem',
+		 title: 'Export',
+		 menuItemType: 'callback', 
+		 callback: function($event){console.log($event);}, 
+		 isPublic: false, 
+		 roles: ['user'], 
+		 position: 1
+	});
+	
+	Menus.addMenuItem({
+		menuId: 'anotherMenu',
+		menuItemId: 'ExampleMenu',
+		title: 'Example Menu', 
+		menuItemType: 'dropdown',
+		roles: ['ADMIN']
+	});
+	Menus.addMenuItem({
+		menuId: 'anotherMenu',
+		menuItemId: 'ExampleMenuItem',
+		title: 'Example Item', 
+		location: '/', 
+	});
+}]);
+``` 
